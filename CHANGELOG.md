@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Raised dependency constraint: `oauthlib>=4.0.1`.
+
+### Security
+- Refreshed `uv.lock` and `requirements.txt` (oauthlib 4.0.1) for GHSA-3jp2-3mrg-2vxc / CVE-2026-49272 (device-flow bearer token retrievable with a known client ID).
+
 ## [0.3.23] - 2026-10-27
 
 ### Changed

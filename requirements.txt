@@ -125,7 +125,7 @@ numpy==2.4.4
     #   scipy
     #   sentence-transformers
     #   transformers
-oauthlib==4.0.0
+oauthlib==4.0.1
     # via
     #   -c (workspace)
     #   requests-oauthlib
