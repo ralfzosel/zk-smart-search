@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.25] - 2026-12-22
+
 ### Changed
 - Raised dependency constraints: `certifi>=2026.10.19` (new), `filelock>=4.3.0`, `opentelemetry-api>=1.45.2`, and `transformers>=5.25.0`.
 - Moved along with transformers: sentence-transformers 6.1.0 → 6.3.0, huggingface-hub 1.14.0 → 2.8.0 (new major version, HTTP through httpx2), tokenizers 0.22.2 → 0.23.3. Embeddings of two test notes are identical before and after, so the index needs no rebuild.
