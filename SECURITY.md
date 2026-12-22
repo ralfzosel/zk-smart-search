@@ -16,7 +16,7 @@ The advisory requires loading a tokenizer or processor from an untrusted Hub rep
 
 ### Mitigation
 
-- Raised the `transformers` constraint floor to `>=5.10.0` (resolved to 5.15.1).
+- Raised the `transformers` constraint floor to `>=5.10.0` (raised to `>=5.25.0` on 2026-12-22, resolved to 5.27.1; this also covers CVE-2026-145808 in the `transformers serve` command, which is not used here).
 
 ## CVE-2026-52870 (MCP Python SDK / experimental tasks)
 
@@ -53,6 +53,8 @@ This project uses ChromaDB only as an **embedded local store** via `PersistentCl
 
 The MCP server uses stdio transport and is unrelated to ChromaDB's network API.
 
+Re-checked on 2026-12-22: indexing and searching two test notes loaded no `chromadb.server` module and opened no listening port.
+
 **Practical risk for this deployment: low.**
 
 ### Mitigation
@@ -61,11 +63,31 @@ The MCP server uses stdio transport and is unrelated to ChromaDB's network API.
 - Do not expose ChromaDB's FastAPI server if deploying ChromaDB separately in the future; prefer the Rust-based `chroma run` frontend.
 - Upgrade `chromadb` as soon as a fixed version is published.
 
+## orjson (CVE-2026-111182, CVE-2026-120506, CVE-2026-111189)
+
+There is **no patched `orjson` release** (affected through 3.13.0, checked 2026-12-22).
+
+| CVE | Advisory | Severity | Issue |
+|---|---|---|---|
+| CVE-2026-120506 | [GHSA-x24x-6cph-g679](https://github.com/advisories/GHSA-x24x-6cph-g679) | Critical | `dumps()` can write past its buffer when closing nested arrays |
+| CVE-2026-111182 | [GHSA-8w9h-qcf8-jg86](https://github.com/advisories/GHSA-8w9h-qcf8-jg86) | High | `loads()` can reuse the wrong object key after a hash collision |
+| CVE-2026-111189 | [GHSA-xx49-6mph-j9xm](https://github.com/advisories/GHSA-xx49-6mph-j9xm) | Medium | `loads()` reads freed memory when given a released memoryview |
+
+### Impact on zk-smart-search
+
+`orjson` is a **transitive dependency** of `chromadb`, which calls it only in its HTTP client and its FastAPI server. This project uses neither. In a real run (index two test notes, search them, search through the MCP tool) `orjson.loads()` and `orjson.dumps()` were called 0 times.
+
+**Practical risk for this deployment: low.**
+
+### Mitigation
+
+- Upgrade `orjson` as soon as a fixed version is published.
+
 ## CVE-2025-3000 (PyTorch / `torch.jit.script`)
 
 **Advisory:** [GHSA-rrmf-rvhw-rf47](https://github.com/advisories/GHSA-rrmf-rvhw-rf47)  
 **Severity:** Low (GitHub-reviewed)  
-**Affected package:** `torch` through 2.12.0
+**Affected package:** `torch` through 2.12.1 (fixed in 2.13.0)
 
 ### Impact on zk-smart-search
 
@@ -75,9 +97,7 @@ The MCP server uses stdio transport and is unrelated to ChromaDB's network API.
 
 ### Mitigation
 
-- No patched `torch` release is available yet (Dependabot lists no fixed version).
-- Upgrade `torch` as soon as a fixed release is published and re-validate the Dependabot alert.
-- Re-check by 2026-12-08 whether a patched `torch` release has landed.
+- Resolved: the constraint is `torch>=2.13.0,<2.14` and 2.13.0 is installed (checked 2026-12-22).
 
 ### Reporting vulnerabilities in zk-smart-search
 
