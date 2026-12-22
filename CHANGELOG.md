@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Raised dependency constraints: `certifi>=2026.10.19` (new), `filelock>=4.3.0`, `opentelemetry-api>=1.45.2`, and `transformers>=5.25.0`.
+- Moved along with transformers: sentence-transformers 6.1.0 → 6.3.0, huggingface-hub 1.14.0 → 2.8.0 (new major version, HTTP through httpx2), tokenizers 0.22.2 → 0.23.3. Embeddings of two test notes are identical before and after, so the index needs no rebuild.
+
+### Security
+- certifi 2026.4.22 → 2026.11.20 (1 advisory: root certificate with compromised intermediate keys); used for HTTPS by the packages that can reach Hugging Face.
+- transformers 5.15.1 → 5.27.1 (1 advisory, in the `serve` command); loads the embedding model.
+- filelock 4.2.4 → 4.7.0 (30 advisories); used by huggingface-hub and torch for cache locks.
+- opentelemetry-api 1.45.1 → 1.46.2 (1 advisory: slow `traceparent` parsing); a chromadb dependency.
+- `SECURITY.md`: added the three orjson advisories without a fix, re-checked ChromaDB, and closed the outdated PyTorch entry (fixed in 2.13.0, which is installed).
+
 ## [0.3.24] - 2026-11-06
 
 ### Changed
